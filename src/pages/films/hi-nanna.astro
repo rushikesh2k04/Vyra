@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
 
 const film = {
   title: "Hi Nanna (హాయ్ నాన్న)",
@@ -68,7 +69,7 @@ const film = {
     },
     { 
       name: "Mrunal Thakur", 
-      role: "Varsha & Yashna",
+      role: "Varsha",
       image: "https://i.postimg.cc/v8vtYVgN/murnal.jpg"
     },
     { 
@@ -118,7 +119,7 @@ const film = {
 };
 ---
 
-<Layout title={${film.title} - Vyra Entertainment}>
+<Layout title={`${film.title} - Vyra Entertainment`}>
   <Header />
   <div class="film-page">
     <div class="hero">
