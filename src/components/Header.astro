@@ -180,23 +180,29 @@
     }
     .nav-links {
       position: fixed;
-      top: 80px;
+      top: 100%;
       left: 0;
+      right: 0;
       width: 100%;
-      background: rgba(0, 0, 0, 0.95);
+      margin: 0;
+      background: #0a0a0a;
+      border-bottom: 1px solid rgba(var(--accent), 0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
       flex-direction: column;
       align-items: center;
       padding: 2rem 0;
-      gap: 2rem;
-      transform: translateY(-100%);
+      gap: 1.5rem;
+      transform: translateY(-10px);
       opacity: 0;
       visibility: hidden;
-      transition: all 0.3s ease-in-out;
+      pointer-events: none;
+      transition: all 0.25s ease-in-out;
     }
     .nav-links.active {
       transform: translateY(0);
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
     }
     .logo-image {
       height: 30px;

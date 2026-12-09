@@ -4,7 +4,7 @@ const films = [
     title: "Hi Nanna (హాయ్ నాన్న)",
     year: "2023",
     description: "A touching story of six-year-old Mahi and her father Viraj, exploring love, loss, and family bonds. When Mahi's curiosity about her mother leads to an unexpected journey, their lives intertwine with Yashna, bringing profound revelations and emotional healing.",
-    image: "https://cdn.telugu360.com/wp-content/uploads/2023/07/maxresdefault-8-1024x576.jpg",
+    image: "/images/hi-nanna-home.jpg",
     director: "Shouryuv",
     starring: "Nani, Mrunal Thakur",
     streamingLink: "https://www.netflix.com/in/title/81682028",
@@ -21,6 +21,28 @@ const films = [
     streamingLink: "https://www.primevideo.com/detail/Matka/0NUKTYDUQO2KYCTJ2RK4CTASXF",
     hoverGif: "https://i.postimg.cc/kGSRXTp2/maa.gif",
     pageLink: "/films/matka"
+  },
+  {
+    title: "Mithra Mandali (మిత్ర మండలి)",
+    year: "2025",
+    description: "Set in the quirky town of Janglipatnam, four aimless, carefree friends find their lives spiraling into a hilarious comedy of errors when they cross paths with a ruthless politician's missing daughter.",
+    image: "/images/mithra-mandali-banner.jpg",
+    director: "Vijayendar S",
+    starring: "Priyadarshi Pulikonda, Niharika NM, Rag Mayur, Vishnu Oi, Prasad Behara",
+    streamingLink: "https://www.primevideo.com/s?k=Mithra+Mandali",
+    pageLink: "/films/mithra-mandali"
+  }
+];
+
+const upcomingFilms = [
+  {
+    title: "VD x Shouryuv",
+    year: "Upcoming",
+    description: "\"All this anger was once love.\" An ambitious, high-voltage action drama starring Vijay Deverakonda and directed by Shouryuv, backed by Vyra Entertainments with a global technical crew.",
+    image: "/images/vd-x-shouryuv-2.jpg",
+    director: "Shouryuv",
+    starring: "Vijay Deverakonda",
+    pageLink: "/films/vd-x-shouryuv"
   }
 ];
 ---
@@ -34,7 +56,38 @@ const films = [
             <div class="card-inner">
               <div class="image-container">
                 <img src={film.image} alt={film.title} loading="lazy" class="main-image" />
-                <img src={film.hoverGif} alt={`${film.title} gif`} loading="lazy" class="hover-gif" />
+                {film.hoverGif && (
+                  <img src={film.hoverGif} alt={`${film.title} gif`} loading="lazy" class="hover-gif" />
+                )}
+                <div class="image-overlay">
+                  <span class="watch-now">Learn More</span>
+                </div>
+              </div>
+              <div class="film-info">
+                <h3>{film.title}</h3>
+                <p class="meta">
+                  <span class="year">{film.year}</span>
+                  <span class="dot">•</span>
+                  <span class="director">Dir: {film.director}</span>
+                </p>
+                <p class="starring">Starring: {film.starring}</p>
+                <p class="description">{film.description}</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <h2 class="upcoming-heading">Upcoming Releases</h2>
+    <div class="film-grid upcoming-grid">
+      {upcomingFilms.map(film => (
+        <div class="film-card upcoming-card">
+          <a href={film.pageLink}>
+            <div class="card-inner">
+              <div class="image-container">
+                <img src={film.image} alt={film.title} loading="lazy" class="main-image" />
+                <span class="upcoming-badge">Upcoming</span>
                 <div class="image-overlay">
                   <span class="watch-now">Learn More</span>
                 </div>
@@ -78,7 +131,7 @@ const films = [
   }
   .film-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: 3rem;
   }
   .film-card {
@@ -125,8 +178,36 @@ const films = [
   .film-card:hover .hover-gif {
     opacity: 1;
   }
-  .film-card:hover .main-image {
+  .film-card:has(.hover-gif):hover .main-image {
     opacity: 0;
+  }
+  .upcoming-heading {
+    margin-top: 4.5rem;
+  }
+  .upcoming-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .upcoming-card {
+    max-width: 340px;
+    width: 100%;
+  }
+  .upcoming-card .image-container {
+    aspect-ratio: 4 / 5;
+  }
+  .upcoming-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    background: rgb(var(--accent));
+    color: rgb(var(--background));
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
   }
   .image-overlay {
     position: absolute;
@@ -210,15 +291,38 @@ const films = [
     overflow: hidden;
   }
 
+  @media (max-width: 1024px) {
+    .upcoming-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
   @media (max-width: 768px) {
+    .films {
+      padding: 4rem 0;
+    }
     .container {
       padding: 0 1rem;
     }
-    .film-grid {
+    .film-grid,
+    .upcoming-grid {
       grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .upcoming-card {
+      max-width: 100%;
+    }
+    .film-card:hover .card-inner,
+    .film-card:hover .film-info,
+    .film-card:hover .film-info h3 {
+      transform: none;
     }
     h2 {
       font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+    .upcoming-heading {
+      margin-top: 3rem;
     }
   }
 </style>

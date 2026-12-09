@@ -135,16 +135,25 @@
   }
 
   @media (max-width: 768px) {
+    .awards {
+      padding: 4rem 0;
+    }
     .container {
       padding: 0 1rem;
     }
+    h2 {
+      font-size: 2rem;
+    }
     .awards-grid {
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    .award-item {
+      padding: 0.5rem;
     }
     .award-icon {
-      width: 100px;
-      height: 100px;
+      width: 84px;
+      height: 84px;
     }
     h3 {
       font-size: 1rem;

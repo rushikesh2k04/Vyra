@@ -11,7 +11,7 @@ const { title } = Astro.props;
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="description" content="Vyra Entertainment - Leading Film Production House" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/png" href="https://i.postimg.cc/nzkz97Dd/logo.png">
 		<meta name="generator" content={Astro.generator} />
 		<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -39,12 +39,14 @@ const { title } = Astro.props;
 		background: rgb(var(--background));
 		scroll-behavior: smooth;
 		color: rgb(var(--primary));
+		overflow-x: hidden;
 	}
 	body {
 		margin: 0;
 		padding: 0;
 		min-height: 100vh;
 		line-height: 1.6;
+		overflow-x: hidden;
 	}
 	* {
 		box-sizing: border-box;
@@ -64,7 +66,7 @@ const { title } = Astro.props;
 		color: rgb(var(--background));
 	}
 	.footer {
-		padding: 1.5rem 0;
+		padding: 1.5rem 1rem;
 		background: rgb(var(--background));
 		border-top: 1px solid rgba(var(--accent), 0.1);
 		text-align: center;

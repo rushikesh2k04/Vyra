@@ -1,0 +1,487 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+
+const film = {
+  title: "Mithra Mandali (మిత్ర మండలి)",
+  year: "2025",
+  description: "Set in the quirky town of Janglipatnam, Mithra Mandali follows the misadventures of four aimless, carefree friends—Chaitanya, Abhi, Sathwik, and Rajeev—whose lives spiral into a hilarious comedy of errors when they cross paths with the missing daughter of a ruthless, power-hungry politician.",
+  image: "/images/mithra-mandali-poster.jpg",
+  director: "Vijayendar S",
+  starring: "Priyadarshi Pulikonda, Niharika NM, Rag Mayur, Vishnu Oi, Prasad Behara",
+  songs: [
+    {
+      title: "Kattanduko Janaki",
+      url: "https://www.youtube.com/watch?v=gnSx0Wlk4VE",
+      thumbnail: "https://i.ytimg.com/vi/gnSx0Wlk4VE/maxresdefault.jpg"
+    },
+    {
+      title: "Swecha Standuu",
+      url: "https://www.youtube.com/watch?v=Neqc-cXSLys",
+      thumbnail: "https://i.ytimg.com/vi/Neqc-cXSLys/maxresdefault.jpg"
+    },
+    {
+      title: "Jambar Gimbar Lala",
+      url: "https://www.youtube.com/watch?v=l079g4rP2Ts",
+      thumbnail: "https://i.ytimg.com/vi/l079g4rP2Ts/maxresdefault.jpg"
+    },
+    {
+      title: "Thella Kodi Nalla Kodi",
+      url: "https://www.youtube.com/watch?v=8Ntmootyq2Y",
+      thumbnail: "https://i.ytimg.com/vi/8Ntmootyq2Y/maxresdefault.jpg"
+    },
+    {
+      title: "Mithra Mandali Jukebox",
+      url: "https://www.youtube.com/watch?v=GrhHT37jNTg",
+      thumbnail: "https://i.ytimg.com/vi/GrhHT37jNTg/maxresdefault.jpg"
+    }
+  ],
+  streamingLink: "https://www.primevideo.com/s?k=Mithra+Mandali",
+  cast: [
+    {
+      name: "Priyadarshi Pulikonda",
+      role: "Chaitanya",
+      image: "https://i.postimg.cc/WbWmrc7m/dharsi.jpg"
+    },
+    {
+      name: "Niharika NM",
+      role: "Swecha",
+      image: "https://www.sakshi.com/gallery_images/2025/06/13/Indian%20digital%20content%20creator%20and%20Actress%20Niharika%20NM%20Photos_%20%281%29.jpg"
+    },
+    {
+      name: "Rag Mayur",
+      role: "Abhi",
+      image: "https://nettv4u.com/imagine/r/a/g/0/m/a/rag-mayur.png"
+    },
+    {
+      name: "Vishnu Oi",
+      role: "Sathwik",
+      image: "https://in.bmscdn.com/iedb/artist/images/website/poster/large/vishnu-oi-2014737-13-10-2021-02-06-56.jpg"
+    },
+    {
+      name: "Prasad Behara",
+      role: "Rajeev",
+      image: "https://nettv4u.com/imagine/01-08-2024/prasad-behara.png"
+    },
+    {
+      name: "VTV Ganesh",
+      role: "Narayana",
+      image: "https://upload.wikimedia.org/wikipedia/commons/3/33/VTV_Ganesh.jpg"
+    },
+    {
+      name: "Vennela Kishore",
+      role: "Supporting Role",
+      image: "https://upload.wikimedia.org/wikipedia/commons/f/f4/Vennela_Kishore.jpg"
+    },
+    {
+      name: "Satya",
+      role: "Supporting Role",
+      image: "https://upload.wikimedia.org/wikipedia/te/0/0f/Satya_akkala.jpg"
+    }
+  ]
+};
+---
+
+<Layout title={`${film.title} - Vyra Entertainment`}>
+  <Header />
+  <div class="film-page">
+    <div class="hero">
+      <div class="overlay"></div>
+      <div class="content">
+        <h1>{film.title}</h1>
+        <p class="year">{film.year}</p>
+      </div>
+    </div>
+
+    <section class="film-details">
+      <div class="container">
+        <div class="film-content">
+          <div class="poster">
+            <img src={film.image} alt={film.title} />
+          </div>
+          <div class="info">
+            <h2>About the Film</h2>
+            <p class="description">{film.description}</p>
+
+            <div class="meta">
+              <div class="meta-item">
+                <h3>Director</h3>
+                <p>{film.director}</p>
+              </div>
+              <div class="meta-item">
+                <h3>Starring</h3>
+                <p>{film.starring}</p>
+              </div>
+            </div>
+
+            <a href={film.streamingLink} target="_blank" rel="noopener noreferrer" class="watch-button">
+              Watch Now
+            </a>
+          </div>
+        </div>
+
+        <div class="cast-section">
+          <h2>Cast & Characters</h2>
+          <div class="cast-grid">
+            {film.cast.map(actor => (
+              <div class="cast-member">
+                <div class="cast-image">
+                  <img src={actor.image} alt={actor.name} />
+                </div>
+                <div class="cast-info">
+                  <h4>{actor.name}</h4>
+                  <p>as {actor.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="trailer-section">
+          <h2>Official Trailer</h2>
+          <div class="video-container">
+            <iframe
+              width="100%"
+              height="100%"
+              src="https://www.youtube.com/embed/hGXMm4Cx6Po"
+              title="Mithra Mandali Official Trailer"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="songs-section">
+          <h2>Songs</h2>
+          <div class="songs-slider">
+            <div class="slider-container" id="songsSlider">
+              {[...film.songs, ...film.songs].map(song => (
+                <a href={song.url} target="_blank" rel="noopener noreferrer" class="song-card">
+                  <div class="song-thumbnail">
+                    <img src={song.thumbnail} alt={song.title} loading="lazy" />
+                    <div class="play-overlay">
+                      <i class="fas fa-play"></i>
+                    </div>
+                  </div>
+                  <h4>{song.title}</h4>
+                </a>
+              ))}
+              {[...film.songs, ...film.songs].map(song => (
+                <a href={song.url} target="_blank" rel="noopener noreferrer" class="song-card clone" aria-hidden="true" tabindex="-1">
+                  <div class="song-thumbnail">
+                    <img src={song.thumbnail} alt={song.title} loading="lazy" />
+                    <div class="play-overlay">
+                      <i class="fas fa-play"></i>
+                    </div>
+                  </div>
+                  <h4>{song.title}</h4>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .film-page {
+    padding-top: 80px;
+  }
+  .hero {
+    height: 60vh;
+    background-image: url('/images/mithra-mandali-banner.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+  }
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.9));
+  }
+  .content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 0 1rem;
+  }
+  .content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-family: 'Cinzel', serif;
+    color: rgb(var(--accent));
+  }
+  .year {
+    font-size: 1.5rem;
+    opacity: 0.9;
+  }
+  .film-details {
+    padding: 4rem 0;
+    background: rgb(var(--background));
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  .film-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+  }
+  .poster img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .info h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: rgb(var(--accent));
+    margin-bottom: 1.5rem;
+  }
+  .description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .meta-item h3 {
+    font-family: 'Cinzel', serif;
+    color: rgb(var(--accent));
+    margin-bottom: 0.5rem;
+  }
+  .watch-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background: rgb(var(--accent));
+    color: rgb(var(--background));
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.3s ease;
+  }
+  .watch-button:hover {
+    transform: translateY(-2px);
+  }
+  .cast-section {
+    margin: 4rem 0;
+  }
+  .cast-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: rgb(var(--accent));
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .cast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+  }
+  .cast-member {
+    text-align: center;
+    width: 100%;
+    max-width: 200px;
+  }
+  .cast-image {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgb(var(--accent));
+  }
+  .cast-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cast-info h4 {
+    margin: 0;
+    color: rgb(var(--accent));
+    font-size: 1.1rem;
+  }
+  .cast-info p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+  .trailer-section {
+    margin-top: 4rem;
+  }
+  .trailer-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: rgb(var(--accent));
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .songs-section {
+    margin-top: 4rem;
+  }
+  .songs-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: rgb(var(--accent));
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+  .songs-slider {
+    width: 100%;
+    overflow: hidden;
+    padding: 1rem 0;
+  }
+  .slider-container {
+    display: flex;
+    width: max-content;
+    padding: 0.5rem 0;
+    animation: scrollSongs 35s linear infinite;
+    will-change: transform;
+  }
+  .songs-slider:hover .slider-container {
+    animation-play-state: paused;
+  }
+  @keyframes scrollSongs {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  .song-card {
+    flex: 0 0 200px;
+    margin-right: 1rem;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+  }
+  .song-card:hover {
+    transform: translateY(-5px);
+  }
+  .song-thumbnail {
+    position: relative;
+    width: 200px;
+    height: 112px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+  .song-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .play-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .play-overlay i {
+    color: white;
+    font-size: 2rem;
+  }
+  .song-card:hover .play-overlay {
+    opacity: 1;
+  }
+  .song-card:hover .song-thumbnail img {
+    transform: scale(1.1);
+  }
+  .song-card h4 {
+    color: rgb(var(--primary));
+    font-size: 0.9rem;
+    margin: 0;
+    text-align: center;
+    transition: color 0.3s ease;
+  }
+  .song-card:hover h4 {
+    color: rgb(var(--accent));
+  }
+  .clone {
+    opacity: 0.99;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      height: 45vh;
+      min-height: 300px;
+    }
+    .content h1 {
+      font-size: 2.1rem;
+    }
+    .film-details {
+      padding: 2.5rem 0;
+    }
+    .film-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .meta {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .watch-button {
+      width: 100%;
+      text-align: center;
+    }
+    .cast-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    .cast-image {
+      width: 110px;
+      height: 110px;
+    }
+    .song-card {
+      flex: 0 0 160px;
+    }
+    .song-thumbnail {
+      width: 160px;
+      height: 90px;
+    }
+    .song-card h4 {
+      font-size: 0.8rem;
+    }
+  }
+</style>

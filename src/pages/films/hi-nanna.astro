@@ -6,7 +6,7 @@ const film = {
   title: "Hi Nanna (హాయ్ నాన్న)",
   year: "2023",
   description: "A touching story of six-year-old Mahi and her father Viraj, exploring love, loss, and family bonds. When Mahi's curiosity about her mother leads to an unexpected journey, their lives intertwine with Yashna, bringing profound revelations and emotional healing.",
-  image: "https://cdn.telugu360.com/wp-content/uploads/2023/07/maxresdefault-8-1024x576.jpg",
+  image: "/images/hi%20nanna.jpg",
   director: "Shouryuv",
   starring: "Nani, Mrunal Thakur",
   songs: [
@@ -204,9 +204,8 @@ const film = {
                   <h4>{song.title}</h4>
                 </a>
               ))}
-              {/* Duplicate first few items for seamless loop */}
-              {film.songs.slice(0, 3).map(song => (
-                <a href={song.url} target="_blank" rel="noopener noreferrer" class="song-card clone">
+              {film.songs.map(song => (
+                <a href={song.url} target="_blank" rel="noopener noreferrer" class="song-card clone" aria-hidden="true" tabindex="-1">
                   <div class="song-thumbnail">
                     <img src={song.thumbnail} alt={song.title} loading="lazy" />
                     <div class="play-overlay">
@@ -224,48 +223,13 @@ const film = {
   </div>
 </Layout>
 
-<script>
-  let scrollInterval: number;
-  const slider = document.getElementById('songsSlider');
-  const scrollSpeed = 1; // Pixels per frame
-  const frameRate = 60; // Frames per second
-
-  function startAutoScroll() {
-    scrollInterval = setInterval(() => {
-      if (slider) {
-        slider.scrollLeft += scrollSpeed;
-        
-        // Reset scroll position when reaching end
-        if (slider.scrollLeft >= (slider.scrollWidth - slider.clientWidth - 200)) {
-          slider.scrollLeft = 0;
-        }
-      }
-    }, 1000 / frameRate);
-  }
-
-  function stopAutoScroll() {
-    clearInterval(scrollInterval);
-  }
-
-  // Start auto-scroll when page loads
-  startAutoScroll();
-
-  // Pause on hover
-  if (slider) {
-    slider.addEventListener('mouseenter', stopAutoScroll);
-    slider.addEventListener('mouseleave', startAutoScroll);
-    slider.addEventListener('touchstart', stopAutoScroll);
-    slider.addEventListener('touchend', startAutoScroll);
-  }
-</script>
-
 <style>
   .film-page {
     padding-top: 80px;
   }
   .hero {
     height: 60vh;
-    background-image: url('https://cdn.telugu360.com/wp-content/uploads/2023/07/maxresdefault-8-1024x576.jpg');
+    background-image: url('/images/hi-nanna-home.jpg');
     background-size: cover;
     background-position: center;
     position: relative;
@@ -439,14 +403,25 @@ const film = {
   }
   .slider-container {
     display: flex;
-    gap: 1rem;
-    overflow-x: hidden;
-    padding: 0.5rem;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
+    width: max-content;
+    padding: 0.5rem 0;
+    animation: scrollSongs 35s linear infinite;
+    will-change: transform;
+  }
+  .songs-slider:hover .slider-container {
+    animation-play-state: paused;
+  }
+  @keyframes scrollSongs {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
   }
   .song-card {
     flex: 0 0 200px;
+    margin-right: 1rem;
     text-decoration: none;
     transition: transform 0.3s ease;
   }
@@ -505,8 +480,15 @@ const film = {
   }
 
   @media (max-width: 768px) {
+    .hero {
+      height: 45vh;
+      min-height: 300px;
+    }
     .content h1 {
-      font-size: 2.5rem;
+      font-size: 2.1rem;
+    }
+    .film-details {
+      padding: 2.5rem 0;
     }
     .film-content {
       grid-template-columns: 1fr;
@@ -516,12 +498,17 @@ const film = {
       grid-template-columns: 1fr;
       gap: 1rem;
     }
+    .watch-button {
+      width: 100%;
+      text-align: center;
+    }
     .cast-grid {
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
     }
     .cast-image {
-      width: 120px;
-      height: 120px;
+      width: 110px;
+      height: 110px;
     }
     .song-card {
       flex: 0 0 160px;
